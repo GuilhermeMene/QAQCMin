@@ -13,6 +13,14 @@
 
 _____________
 
+## Architecture Update: Docker Compose Stack
+
+This project now runs using **Docker Compose** with three containerized services:
+
+- **Backend (`FastAPI`)** — REST API powered by Python, `psycopg`, `pandas`, `numpy`, and `uvicorn` (port `8000`)
+- **Frontend (`Streamlit`)** — Interactive dashboard with `plotly`, `pandas`, and `numpy` (port `8501`)
+- **Database (`PostgreSQL 18`)** — Persistent database with health checks (port `5432`)
+
 QAQCMin is a geochemical software for Mineral Exploration.
 
 #### About
