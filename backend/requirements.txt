@@ -3,3 +3,5 @@ uvicorn[standard]
 pandas
 numpy
 psycopg[binary]
+pytest
+httpx
