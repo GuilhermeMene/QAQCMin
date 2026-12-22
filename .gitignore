@@ -3,4 +3,5 @@
 
 #Python cached files
 backend/__pycache__/*
+backend/tests/__pycache__/*
 frontend/__pycache__/*
