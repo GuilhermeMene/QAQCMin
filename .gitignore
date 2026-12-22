@@ -1,2 +1,6 @@
 #Env
 .env
+
+#Python cached files
+backend/__pycache__/*
+frontend/__pycache__/*
