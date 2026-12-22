@@ -47,7 +47,7 @@ jobs:
         env:
           DATABASE_URL: postgresql://testuser:testpassword@localhost:5432/testdb
         run: |
-          PYTHONPATH=backend pytest -v
+          PYTHONPATH=backend pytest -v backend/tests
 
       - name: Check frontend syntax
         run: |
