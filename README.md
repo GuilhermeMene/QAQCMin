@@ -1,7 +1,7 @@
 
 <p align="center">
   <a href="#">
-    <img src="https://github.com/GuilhermeMene/QAQCMin/blob/master/img/qaqcmin_icon.png" style="max-width:100%;" alt="Icon">
+    <img src="https://github.com/GuilhermeMene/QAQCMin/blob/main/assets/qaqcmin_icon.png" style="max-width:100%;" alt="Icon">
 </a>
 <p align="center">
   <a href="#">
@@ -45,4 +45,3 @@ Windows installer - [Click here](https://github.com/GuilhermeMene/QAQCMin/releas
 #### License
 
 QAQCMin is a free software licensed under [MIT License](LICENSE).
-
