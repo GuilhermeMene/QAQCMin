@@ -3,5 +3,9 @@ uvicorn[standard]
 pandas
 numpy
 psycopg[binary]
+pwdlib[argon2]
+pyjwt
+python-multipart
 pytest
 httpx
+pydantic[email,timezone]
