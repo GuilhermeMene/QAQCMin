@@ -1,7 +1,7 @@
 
 <p align="center">
   <a href="#">
-    <img src="https://github.com/GuilhermeMene/QAQCMin/blob/main/assets/qaqcmin_icon.png" style="max-width:100%;" alt="Icon">
+    <img src="https://github.com/GuilhermeMene/QAQCMin/blob/main/frontend/assets/qaqcmin_icon.png" style="max-width:100%;" alt="Icon">
 </a>
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -28,8 +28,8 @@ In mineral resource evaluation, QA/QC ensures the accuracy, precision, and relia
 
 This project now runs using **Docker Compose** with three containerized services:
 
-- **Backend (`FastAPI`):** REST API powered by Python, `psycopg`, `pandas`, `numpy`, and `uvicorn` (port `8000`)
-- **Frontend (`Streamlit`):** Interactive dashboard with `plotly`, `pandas`, and `numpy` (port `8501`)
+- **Backend (`FastAPI`):** REST API powered by Python, `psycopg`, `pandas`, `numpy`, `pydantic`, `pwdlib`, `pyjwt` and `uvicorn` (port `8000`)
+- **Frontend (`Streamlit`):** Interactive dashboard with `plotly`, `pandas`, `streamlit`, `requests` and `numpy` (port `8501`)
 - **Database (`PostgreSQL 18`):** Persistent database with health checks (port `5432`)
 - **Infrastructure:** Docker Compose
 
