@@ -3,13 +3,13 @@
   <a href="#">
     <img src="https://github.com/GuilhermeMene/QAQCMin/blob/main/assets/qaqcmin_icon.png" style="max-width:100%;" alt="Icon">
 </a>
-<p align="center">
-  <a href="#">
-    <img src="https://img.shields.io/github/license/GuilhermeMene/QAQCMin?style=for-the-badge" style="max-width:100%;" alt="License">
-  </a>
-  <a href="#">
-    <img src="https://img.shields.io/github/repo-size/GuilhermeMene/QAQCMin?style=for-the-badge" style="max-width:100%;" alt="Repo Size">
-  </a>
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.40+-FF4B4B?logo=streamlit&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-Enabled-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 _____________
 
