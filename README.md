@@ -28,9 +28,10 @@ In mineral resource evaluation, QA/QC ensures the accuracy, precision, and relia
 
 This project now runs using **Docker Compose** with three containerized services:
 
-- **Backend (`FastAPI`)** — REST API powered by Python, `psycopg`, `pandas`, `numpy`, and `uvicorn` (port `8000`)
-- **Frontend (`Streamlit`)** — Interactive dashboard with `plotly`, `pandas`, and `numpy` (port `8501`)
-- **Database (`PostgreSQL 18`)** — Persistent database with health checks (port `5432`)
+- **Backend (`FastAPI`):** REST API powered by Python, `psycopg`, `pandas`, `numpy`, and `uvicorn` (port `8000`)
+- **Frontend (`Streamlit`):** Interactive dashboard with `plotly`, `pandas`, and `numpy` (port `8501`)
+- **Database (`PostgreSQL 18`):** Persistent database with health checks (port `5432`)
+- **Infrastructure:** Docker Compose
 
 ### License
 
