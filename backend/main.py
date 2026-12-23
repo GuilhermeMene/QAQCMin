@@ -6,9 +6,12 @@ import os
 import psycopg
 from fastapi import FastAPI
 from auth import router as auth_router
+from standards import router as standards_router
+
 
 app = FastAPI(title="QAQCMin API")
 app.include_router(auth_router)
+app.include_router(standards_router)
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 
