@@ -3,6 +3,7 @@
 
 #Python cached files
 __pycache__/
+*.pyc
 
 *.bkp
 *.drawio
