@@ -40,6 +40,8 @@ def create_access_token(user_id: int, username: str, role: str) -> str:
     }
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
 
+
+
 def get_current_user(creds: HTTPAuthorizationCredentials = Depends(security)) -> dict:
     try:
         payload = jwt.decode(creds.credentials, JWT_SECRET, algorithms=[JWT_ALG])
@@ -51,13 +53,21 @@ def get_current_user(creds: HTTPAuthorizationCredentials = Depends(security)) ->
     except jwt.PyJWTError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
 
+def require_geologist(user: dict = Depends(get_current_user)) -> dict:
+    """
+    Set the geologist role as required to some functions
+    """
+    if user["role"] != "geologist":
+        raise HTTPException(status_code=403, detail="Geologists only")
+    return user
+
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 def register_user(data: RegisterRequest):
     if len(data.password) < 8:
         raise HTTPException(status_code=400, detail="Password must be at least 8 characters")  
 
     pw_hash = password_hash.hash(data.password)
-    safe_role = data.role if data.role in {"geologist", "viewer"} else "geologist" 
+    safe_role = "viewer"
 
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         with conn.cursor() as cur:
