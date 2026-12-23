@@ -4,7 +4,7 @@ App file - authentication and
 
 import streamlit as st
 from api_client import fetch_me
-from views import blanks, duplicates, login, overview, reports, standards
+from views import blanks, duplicates, login, overview, reports, standards, standards_crm, new_batch
 
 #Page setup 
 st.set_page_config(page_title="QAQCMin", page_icon=":pick:")
@@ -40,24 +40,29 @@ def is_authenticated() -> bool:
 
 #Call login page if not authenticated
 if not is_authenticated():
-    pg = st.navigation([st.Page(login.render, title="Sign In", icon=":material/login:")])
-    pg.run()
+    pages = [st.Page(login.render, title="Sign In", icon=":material/login:")]
+    st.navigation(pages).run()
     st.stop()
+else:
+    #Set the pages of the QAQCMin 'viewer'
+    pages = [
+        st.Page(overview.render, title="Overview", icon=":material/dashboard:", url_path="overview", default=True),
+        st.Page(duplicates.render, title="Duplicate samples", icon=":material/scatter_plot:", url_path="duplicates"),
+        st.Page(standards.render, title="Standard samples", icon=":material/show_chart:", url_path="standards"),
+        st.Page(blanks.render, title="Blank samples", icon=":material/science:", url_path="blanks"),
+        st.Page(reports.render, title="Reports", icon=":material/description:", url_path="reports"),
+    ]
+    #Get the user role for additional permission
+    # #Get the user role to check permissions
+    role = st.session_state["user"].get("role", "viewer")
+    if role == 'geologist':
+        pages.append(st.Page(standards_crm.render, title="Standards (CRM)", icon=":material/show_chart:", url_path="standards_crm")           
+        )
+        pages.append(st.Page(new_batch.render, title="New batch", icon=":material/upload_file:", url_path="new_batch")             
+        )
 
-role = st.session_state["user"].get("role", "viewer")
-
-#Set the pages of the QAQCMin
-pages = [
-    st.Page(overview.render, title="Overview", icon=":material/dashboard:", url_path="overview", default=True),
-    st.Page(duplicates.render, title="Duplicates", icon=":material/scatter_plot:", url_path="duplicates"),
-    st.Page(standards.render, title="Standards (CRM)", icon=":material/show_chart:", url_path="standards"),
-    st.Page(blanks.render, title="Blanks", icon=":material/science:", url_path="blanks"),
-    st.Page(reports.render, title="Reports", icon=":material/description:", url_path="reports"),
-]
-
-#Set the sidebar with user status and logout option
 with st.sidebar:
-    st.caption(f"User: {st.session_state['user']['username']} ({role})")
+    st.caption(f"User: {st.session_state['user']['username']} ({st.session_state["user"].get("role", "viewer")})")
     if st.button("Logout", use_container_width=True):
         for k in ("token", "user"):
             st.session_state.pop(k, None)

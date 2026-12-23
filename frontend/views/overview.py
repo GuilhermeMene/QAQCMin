@@ -2,12 +2,12 @@
 Overview page
 """
 
+import numpy as np
 import os
+import pandas as pd
+import plotly.express as px
 import requests
 import streamlit as st
-import plotly.express as px
-import pandas as pd
-import numpy as np
 
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://backend:8000")
@@ -16,18 +16,18 @@ API_BASE_URL = os.environ.get("API_BASE_URL", "http://backend:8000")
 def render():
     st.header("Overview")
 
-    #Get data from backend TODO 
+    #Get data from backend TODO
     # Reporting data:
         # Duplicate samples (passed and failed) - Pie chart
-        # Standards samples (passed and failed) - Pie Chart 
+        # Standards samples (passed and failed) - Pie Chart
         # Blank samples (passed and failed) - Pie Chart
-        
+
         # Duplicate samples (passed and failed) - Bar Chart with historical data
-        # Standards samples (passed and failed) - Bar Chart with historical data 
+        # Standards samples (passed and failed) - Bar Chart with historical data
         # Blank samples (passed and failed) - Bar Chart with historical data
-        
+
         # Duplicate samples (passed and failed) - by batch number - Bar Chart with historical data
-        # Standards samples (passed and failed) - by batch number - Bar Chart with historical data 
+        # Standards samples (passed and failed) - by batch number - Bar Chart with historical data
         # Blank samples (passed and failed) - by batch number - Bar Chart with historical data
 
         # Sample size (1/2, 1/4 of drillcore)
@@ -36,22 +36,22 @@ def render():
         # Sample type - blank failed - by sample size (1/2, 1/4) - Pie Chart
 
         # Sample type (NQ, HQ, PQ) drillcore sample
-        # Sample type - duplicate failed - Pie Chart 
-        # Sample type - standard failed - Pie Chart 
-        # Sample type - blank failed - Pie Chart 
+        # Sample type - duplicate failed - Pie Chart
+        # Sample type - standard failed - Pie Chart
+        # Sample type - blank failed - Pie Chart
 
         # Analyte type (Au, Ag, Ni, Cu, etc)
         # Analyte type - duplicate failed - Pie Chart
-        # Analyte type - standard failed - Pie Chart 
-        # Analyte type - blank failed - Pie Chart       
+        # Analyte type - standard failed - Pie Chart
+        # Analyte type - blank failed - Pie Chart
 
 
     """
     TEST ONLY
     """
-    #Test for plots 
+    #Test for plots
 
-    #Metrics 
+    #Metrics
     st.subheader("Sample metrics - total samples")
     dup, std, blk = st.columns(3)
     dup.metric(label="Duplicate samples", value="48", delta="3")
@@ -60,7 +60,7 @@ def render():
 
     st.divider()
 
-    #PLots 
+    #PLots
     st.subheader("Passed and failed samples")
     df = pd.DataFrame({
         "category": ["Passed", "Failed"],
@@ -71,11 +71,11 @@ def render():
 
     color_map = {
         "Passed": "#2ca02c",  # Green
-        "Failed": "#f70000",  # Orange    
+        "Failed": "#f70000",  # Orange
     }
-    
+
     cols = st.columns(3)
-    
+
     for col, metric in zip(cols, ["Duplicates", "Standards", "Blanks"]):
         fig = px.pie(
             df,
@@ -91,12 +91,12 @@ def render():
             st.plotly_chart(fig, use_container_width=True)
 
     st.divider()
-    #BarChart 
+    #BarChart
 
     # Define dates to distribute across
     dates = pd.date_range(start="2024-12-01", periods=40, freq="D")
     rng = np.random.default_rng(42)  # Seed for reproducibility
-    
+
     # Distribute each total randomly across the dates
     rows = []
     for _, row in df.iterrows():
@@ -111,16 +111,16 @@ def render():
                     "Category": category,
                     "Count": count,
                 })
-    
+
     df_historic = pd.DataFrame(rows)
-    
+
     # Interactive controls
     col1, col2 = st.columns(2)
     with col1:
         num_days = st.slider("Number of days", min_value=1, max_value=20, value=7)
     with col2:
         barmode = st.radio("Bar mode", ["group", "stack"], horizontal=True)
-    
+
     # Plot
     fig = px.bar(
         df_historic,
@@ -131,8 +131,8 @@ def render():
         barmode=barmode,
         color_discrete_map={"Passed": "#2ecc71", "Failed": "#e74c3c"},
     )
-    
+
     fig.update_layout(xaxis_title="Date", yaxis_title="Number of Samples")
     fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
-    
+
     st.plotly_chart(fig, use_container_width=True)
